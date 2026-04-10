@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-gateway-config
+  namespace: fsi-ai-gateway-rhoai
+  labels:
+    app: ai-gateway
+    version: rhoai
+data:
+  APP_ENV: "production"
+  LOG_LEVEL: "INFO"
+
+  # Anthropic — escalation tier only
+  MODEL_SMALL:  "claude-haiku-4-5-20251001"
+  MODEL_MEDIUM: "claude-sonnet-4-6"
+  MODEL_LARGE:  "claude-opus-4-6"
+
+  # RHOAI KServe — in-cluster Granite 3.1 8B
+  # All routes except CX_ESCALATE served on-cluster via GPU
+  MAAS_ENDPOINT:         "http://granite-3-1-8b-instruct-predictor.ic-shared-llm.svc.cluster.local:8080/v1"
+  MAAS_MODEL_CLASSIFIER: "granite-3-1-8b-instruct"
+  MAAS_MODEL_SIMPLE:     "granite-3-1-8b-instruct"
+  MAAS_MODEL_COMPLEX:    "granite-3-1-8b-instruct"
+  MAAS_MODEL_REASONING:  "granite-3-1-8b-instruct"
+  MAAS_MODEL_SAFETY:     "granite-3-1-8b-instruct"
+
+  # Redis HA
+  REDIS_URL:               "redis://redis-primary:6379/0"
+  REDIS_SENTINEL_ENABLED:  "true"
+  REDIS_SENTINEL_HOSTS:    "redis-sentinel:26379"
+  REDIS_SENTINEL_MASTER:   "mymaster"
+
+  # CORS
+  CORS_ORIGINS: "https://gateway-demo-fsi-ai-gateway-rhoai.apps.cluster-9n5fl.9n5fl.sandbox3963.opentlc.com,http://localhost:3000,http://localhost:5173"
+
+  # Token budgets
+  BUDGET_CX_DAILY_TOKENS:      "5000000"
+  BUDGET_IT_DAILY_TOKENS:      "1000000"
+  BUDGET_FINANCE_DAILY_TOKENS: "500000"
+  BUDGET_DEFAULT_DAILY_TOKENS: "500000"
